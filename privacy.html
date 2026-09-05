@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Bedtime Tuner</title>
+<meta name="description" content="Bedtime Tuner makes no network requests. Everything you write stays in a file on your iPhone.">
+<meta name="color-scheme" content="dark light">
+<!--
+  This page requests nothing from anywhere: no web fonts, no scripts, no
+  analytics, no images, no CDN. A privacy policy that quietly called out to a
+  third party while claiming to collect nothing would be contradicting its own
+  first sentence. Everything below is one file.
+-->
+<style>
+  :root {
+    --ground: #16120F;
+    --raise: #1F1A15;
+    --ink: #F2EAE0;
+    --muted: #A2968A;
+    --amber: #EDA361;
+    --rule: #2C2621;
+    --glow: rgba(237, 163, 97, .17);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --ground: #FFFDFB;
+      --raise: #F7F2EC;
+      --ink: #221D18;
+      --muted: #6E645B;
+      --amber: #A45F1B;
+      --rule: #E8E0D6;
+      --glow: rgba(237, 163, 97, .22);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0 1.5rem 6rem;
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI",
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  main { max-width: 37rem; margin: 0 auto; }
+
+  /* The one lit thing on the page, in the place the lamp would be. */
+  header, .restart {
+    position: relative;
+    padding: 5.5rem 0 2rem;
+  }
+  .restart { padding-top: 3.5rem; }
+
+  /* One light source, and only where a lamp would mean something: the dark
+     page. In light mode the mark carries the identity on its own. */
+  @media (prefers-color-scheme: dark) {
+    header::before {
+      content: "";
+      position: absolute;
+      left: -9rem; top: -7rem;
+      width: 26rem; height: 24rem;
+      background: radial-gradient(circle at 46% 50%, var(--glow), transparent 64%);
+      pointer-events: none;
+      z-index: -1;
+    }
+  }
+
+  .lamp { display: block; width: 2.6rem; height: 2.6rem; margin-bottom: 1.6rem; }
+
+  .lede {
+    font-family: ui-serif, "New York", Georgia, "Songti SC", "Songti TC", serif;
+    font-size: 2rem;
+    line-height: 1.3;
+    font-weight: 400;
+    margin: 0 0 1.25rem;
+    letter-spacing: -0.01em;
+    max-width: 20ch;
+  }
+
+  .whose { color: var(--muted); margin: 0 0 .35rem; font-size: .95rem; }
+  .updated { color: var(--muted); margin: 0; font-size: .95rem; }
+
+  .jump { margin: 2.5rem 0 0; font-size: .95rem; }
+  .jump a { color: var(--muted); }
+
+  h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 2.5rem 0 .6rem;
+    letter-spacing: -0.003em;
+  }
+
+  p { margin: 0 0 1rem; }
+  ul { margin: 0 0 1rem; padding-left: 1.15rem; }
+  li { margin-bottom: .45rem; }
+
+  a { color: var(--amber); text-underline-offset: .18em; }
+  a:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  /* The single claim the whole page exists to support. */
+  .claim {
+    font-family: ui-serif, "New York", Georgia, "Songti SC", "Songti TC", serif;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    background: var(--raise);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 12px 12px 0;
+    padding: 1.15rem 1.4rem;
+    margin: 0 0 2rem;
+  }
+
+  .divider {
+    margin: 5rem 0 0;
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: .95rem;
+  }
+
+  @media (max-width: 30rem) {
+    .lede { font-size: 1.6rem; }
+    header { padding-top: 3.5rem; }
+    .restart { padding-top: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <svg class="lamp" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+    <path d="M17 9 L31 9 L40 25 L8 25 Z" fill="#EDA361"/>
+    <rect x="22.2" y="25" width="3.6" height="11" rx="1.8" fill="#EDA361"/>
+    <rect x="14" y="35.6" width="20" height="3.6" rx="1.8" fill="#EDA361"/>
+  </svg>
+  <p class="whose">Bedtime Tuner</p>
+  <h1 class="lede">Nothing you write here leaves your phone.</h1>
+  <p class="updated">Last updated 4 September 2026</p>
+  <p class="jump"><a href="#zh">中文</a> · <a href="index.html">Home</a> · <a href="support.html">Support</a></p>
+</header>
+
+<section id="en">
+
+<p class="claim">Bedtime Tuner has no account, no server and no analytics. It
+makes no network requests at all, because it contains no code that could.</p>
+
+<h2>What the app keeps</h2>
+<p>Only what it needs to run tonight's wind-down:</p>
+<ul>
+  <li>the bedtime you chose, and how long before it the wind-down opens;</li>
+  <li>the steps you wrote, in the words you wrote them;</li>
+  <li>for each night, when you started, which steps you marked done or skipped, and whether the ritual finished.</li>
+</ul>
+<p>It never asks for your name, your email address, your contacts, your
+location, or anything from Health.</p>
+
+<h2>Where it is kept</h2>
+<p>In a single file inside the app's own storage on your iPhone. No other app
+can read it, and neither can I. There is nowhere else for it to be, because
+there is no server behind this app.</p>
+
+<h2>Notifications</h2>
+<p>The app schedules one notification a day, at the time your wind-down opens.
+iOS delivers it on the device itself and Apple's push servers are not involved,
+so the notification never travels anywhere either. If you decline the
+permission, the rest of the app works exactly as before.</p>
+
+<h2>What is not here</h2>
+<p>No tracking, no advertising identifiers, no crash reporting, no third-party
+SDKs of any kind. Nothing in the app profiles you, and there is no data to sell
+even if I wanted to.</p>
+
+<h2>The App Store</h2>
+<p>Apple shows me anonymous, aggregate figures about downloads. Those come from
+the App Store, not from the app, and they name nobody. Anything you type in the
+app is invisible to that.</p>
+
+<h2>Backups</h2>
+<p>If you have iCloud Backup switched on, your device backup may include this
+app's file, along with everything else on the phone. That backup is Apple's and
+is covered by Apple's own privacy policy. I have no access to it.</p>
+
+<h2>Deleting everything</h2>
+<p>Delete the app. The file goes with it, immediately and completely. There is
+no copy anywhere else to ask me to remove.</p>
+
+<h2>Children</h2>
+<p>The app is not directed at children, and it collects nothing from anyone
+regardless of age.</p>
+
+<h2>Changes</h2>
+<p>If this policy ever changes, the date at the top changes with it. If a change
+ever affects what the app collects, which today is nothing, that will be said
+plainly here.</p>
+
+<h2>Contact</h2>
+<p>Questions about any of this:
+<a href="mailto:qhy30s@gmail.com">qhy30s@gmail.com</a>.</p>
+
+</section>
+
+<hr class="divider">
+
+<div class="restart">
+  <p class="whose">睡前微调</p>
+  <h1 class="lede" lang="zh-Hans">你写下的一切，都不会离开手机。</h1>
+  <p class="updated" lang="zh-Hans">最后更新：2026 年 9 月 4 日</p>
+  <p class="jump"><a href="#en">English</a> · <a href="index.html">首页</a> · <a href="support.html">支持</a></p>
+</div>
+
+<section id="zh" lang="zh-Hans">
+
+<p class="claim">睡前微调没有账号、没有服务器、没有统计分析。它完全不发起任何网络请求，因为它根本没有能发起网络请求的代码。</p>
+
+<h2>App 保存了什么</h2>
+<p>只有今晚的睡前微调需要的内容：</p>
+<ul>
+  <li>你设定的睡觉时间，以及睡前微调提前多久开始；</li>
+  <li>你写下的步骤，以及你写下它们时用的原话；</li>
+  <li>每一晚：你什么时候开始、哪些步骤标记为完成或跳过、仪式有没有跑完。</li>
+</ul>
+<p>它不会索取你的姓名、邮箱、通讯录、位置，也不会读取“健康”里的任何数据。</p>
+
+<h2>保存在哪里</h2>
+<p>保存在你 iPhone 上、属于这个 App 自己的存储空间里的一个文件中。别的 App 读不到它，我也读不到。它不可能在别的地方，因为这个 App 背后没有服务器。</p>
+
+<h2>通知</h2>
+<p>App 每天安排一条通知，时间就是睡前微调开始的时刻。这条通知由 iOS 在设备本地发出，不经过 Apple 的推送服务器，所以它同样哪儿也没去。如果你不允许通知，App 的其他部分照常工作。</p>
+
+<h2>这里没有什么</h2>
+<p>没有追踪、没有广告标识符、没有崩溃上报、没有任何第三方 SDK。
+App 里没有任何东西给你画像；就算我想卖数据，也没有数据可卖。</p>
+
+<h2>关于 App Store</h2>
+<p>Apple 会向我提供匿名的、汇总的下载数据。那些数据来自 App Store，不是来自 App，也不指向任何具体的人。你在 App 里输入的内容，对这些数据完全不可见。</p>
+
+<h2>备份</h2>
+<p>如果你开启了 iCloud 备份，设备备份可能会连同手机上的其他内容一起包含这个 App 的文件。该备份属于 Apple，适用 Apple 自己的隐私政策，我无法访问。</p>
+
+<h2>删除全部数据</h2>
+<p>删除 App 即可。文件会随之立即、彻底地消失。别处没有副本需要你来找我删除。</p>
+
+<h2>儿童</h2>
+<p>本 App 并非面向儿童，并且无论使用者年龄如何，它都不收集任何信息。</p>
+
+<h2>政策变更</h2>
+<p>如果这份政策有变化，顶部的日期会随之更新。如果某次变更影响到 App 收集的内容（目前是「不收集」），这里会明确写出来。</p>
+
+<h2>联系方式</h2>
+<p>有任何疑问，请发邮件至
+<a href="mailto:qhy30s@gmail.com">qhy30s@gmail.com</a>。</p>
+
+</section>
+
+<footer>
+  <p><a href="index.html">Bedtime Tuner / 睡前微调</a> · <a href="support.html">Support</a></p>
+</footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — Bedtime Tuner</title>
+<meta name="description" content="Help with Bedtime Tuner: notifications, editing your steps, what counts as a night, and how to reach me.">
+<meta name="color-scheme" content="dark light">
+<!-- Self-contained on purpose: no fonts, scripts, images or trackers. -->
+<style>
+  :root {
+    --ground: #16120F;
+    --raise: #1F1A15;
+    --ink: #F2EAE0;
+    --muted: #A2968A;
+    --amber: #EDA361;
+    --rule: #2C2621;
+    --glow: rgba(237, 163, 97, .17);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --ground: #FFFDFB;
+      --raise: #F7F2EC;
+      --ink: #221D18;
+      --muted: #6E645B;
+      --amber: #A45F1B;
+      --rule: #E8E0D6;
+      --glow: rgba(237, 163, 97, .22);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0 1.5rem 6rem;
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI",
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  main { max-width: 37rem; margin: 0 auto; }
+
+  header, .restart {
+    position: relative;
+    padding: 5.5rem 0 2rem;
+  }
+  .restart { padding-top: 3.5rem; }
+
+  /* One light source, and only where a lamp would mean something: the dark
+     page. In light mode the mark carries the identity on its own. */
+  @media (prefers-color-scheme: dark) {
+    header::before {
+      content: "";
+      position: absolute;
+      left: -9rem; top: -7rem;
+      width: 26rem; height: 24rem;
+      background: radial-gradient(circle at 46% 50%, var(--glow), transparent 64%);
+      pointer-events: none;
+      z-index: -1;
+    }
+  }
+
+  .lamp { display: block; width: 2.6rem; height: 2.6rem; margin-bottom: 1.6rem; }
+
+  .lede {
+    font-family: ui-serif, "New York", Georgia, "Songti SC", "Songti TC", serif;
+    font-size: 2rem;
+    line-height: 1.3;
+    font-weight: 400;
+    margin: 0 0 1.25rem;
+    letter-spacing: -0.01em;
+    max-width: 20ch;
+  }
+
+  .whose { color: var(--muted); margin: 0 0 .35rem; font-size: .95rem; }
+  .jump { margin: 2.5rem 0 0; font-size: .95rem; }
+  .jump a { color: var(--muted); }
+
+  h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 2.5rem 0 .6rem;
+    letter-spacing: -0.003em;
+  }
+
+  p { margin: 0 0 1rem; }
+  ol, ul { margin: 0 0 1rem; padding-left: 1.25rem; }
+  li { margin-bottom: .45rem; }
+
+  a { color: var(--amber); text-underline-offset: .18em; }
+  a:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  .claim {
+    font-family: ui-serif, "New York", Georgia, "Songti SC", "Songti TC", serif;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    background: var(--raise);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 12px 12px 0;
+    padding: 1.15rem 1.4rem;
+    margin: 0 0 2rem;
+  }
+
+  .divider {
+    margin: 5rem 0 0;
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: .95rem;
+  }
+
+  @media (max-width: 30rem) {
+    .lede { font-size: 1.6rem; }
+    header { padding-top: 3.5rem; }
+    .restart { padding-top: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <svg class="lamp" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+    <path d="M17 9 L31 9 L40 25 L8 25 Z" fill="#EDA361"/>
+    <rect x="22.2" y="25" width="3.6" height="11" rx="1.8" fill="#EDA361"/>
+    <rect x="14" y="35.6" width="20" height="3.6" rx="1.8" fill="#EDA361"/>
+  </svg>
+  <p class="whose">Bedtime Tuner</p>
+  <h1 class="lede">Write to me and I will answer.</h1>
+  <p class="jump"><a href="#zh">中文</a> · <a href="index.html">Home</a> · <a href="privacy.html">Privacy</a></p>
+</header>
+
+<section id="en">
+
+<p class="claim"><a href="mailto:qhy30s@gmail.com">qhy30s@gmail.com</a> — one
+person reads it, usually within a couple of days. Telling me which iPhone and
+which iOS version you are on saves a round trip.</p>
+
+<h2>The wind-down notification didn't arrive</h2>
+<p>Almost always Sleep Focus. If your own Sleep Focus has already switched on by
+the time the wind-down opens, iOS holds the notification back until the Focus
+ends, which is exactly the wrong time.</p>
+<p>To fix it, open Settings on the iPhone, then Focus, then Sleep, and add
+Bedtime Tuner to the apps allowed to notify you. Also worth checking: Settings,
+Notifications, Bedtime Tuner, where notifications need to be allowed at all.</p>
+
+<h2>Nothing happens at the time I set</h2>
+<p>The notification fires when the <em>wind-down</em> opens, not at bedtime. With
+the default hour-long wind-down and an 11:00 PM bedtime, that is 10:00 PM. Both
+are in Settings.</p>
+
+<h2>I want different steps</h2>
+<p>Open Settings and tap any step to rewrite it. You can add steps, swipe to
+delete, and hold to reorder. Changes apply from the next night, so editing the
+list halfway through tonight will not move the ground under you.</p>
+<p>Keep each one to about two minutes. A step you can start without deciding is
+worth more than a step that is thorough.</p>
+
+<h2>What counts as a night</h2>
+<p>One completed step. That is the whole bar. Finishing every step is recorded a
+shade warmer on the calendar, but a single step is a night that ran, and the app
+will never tell you otherwise.</p>
+
+<h2>I missed a night</h2>
+<p>Nothing broke. There is no streak to rebuild and no number went down. The
+next wind-down is exactly as it was. If you miss two in a row the app says so
+once, and suggests the bedtime may be the thing to change rather than you.</p>
+
+<h2>I left in the middle</h2>
+<p>Whatever you did still counts. While the window is still open you can tap
+Continue on the home screen and pick up at the next step.</p>
+
+<h2>Where my data lives, and how to delete it</h2>
+<p>In a file inside the app on your iPhone, and nowhere else. Deleting the app
+deletes all of it. See the <a href="privacy.html">privacy policy</a>.</p>
+
+<h2>Changing the language</h2>
+<p>The app follows the iPhone's language and offers English and Simplified
+Chinese. Steps you wrote yourself stay in whatever language you typed.</p>
+
+<h2>Something else</h2>
+<p>Bug reports, requests, and disagreements are all welcome at
+<a href="mailto:qhy30s@gmail.com">qhy30s@gmail.com</a>.</p>
+
+</section>
+
+<hr class="divider">
+
+<div class="restart">
+  <p class="whose">睡前微调</p>
+  <h1 class="lede" lang="zh-Hans">写信给我，我会回复。</h1>
+  <p class="jump"><a href="#en">English</a> · <a href="index.html">首页</a> · <a href="privacy.html">隐私政策</a></p>
+</div>
+
+<section id="zh" lang="zh-Hans">
+
+<p class="claim"><a href="mailto:qhy30s@gmail.com">qhy30s@gmail.com</a>
+——只有我一个人在看，通常两天内回复。告诉我你的 iPhone 型号和 iOS 版本，可以少来回一轮。</p>
+
+<h2>睡前提醒没有收到</h2>
+<p>几乎都是睡眠专注模式的原因。如果睡前微调开始时，你的睡眠专注模式已经打开，
+iOS 会把这条通知压到专注模式结束之后才送达——而那正是最不需要它的时候。</p>
+<p>解决办法：打开 iPhone 的「设置 → 专注模式 → 睡眠」，把「睡前微调」加入允许通知的 App。另外也值得检查「设置 → 通知 → 睡前微调」，确认通知本身是允许的。</p>
+
+<h2>到了我设的时间却没有动静</h2>
+<p>通知是在<em>睡前微调开始</em>时发出的，不是在睡觉时间。按默认设置——提前一小时、睡觉时间 23:00——那就是 22:00。两个时间都可以在「设置」里改。</p>
+
+<h2>我想换掉这些步骤</h2>
+<p>打开「设置」，点任意一步就能重写。可以添加步骤、左滑删除、长按排序。改动从下一晚开始生效，所以今晚做到一半时改列表，不会让脚下的地板变形。</p>
+<p>每一步控制在两分钟左右。一个不用下决心就能开始的步骤，比一个面面俱到的步骤更有价值。</p>
+
+<h2>怎样才算「这一晚算数」</h2>
+<p>完成一步就算。门槛就这么低。每一步都做完会在日历上以更暖的一格记录下来，但只做一步，这一晚也是跑起来了，App 不会告诉你别的。</p>
+
+<h2>我错过了一晚</h2>
+<p>没有任何东西坏掉。没有连续记录需要重建，也没有哪个数字掉下去。下一次睡前微调和原来一模一样。如果连着错过两晚，App 会提一次，并且建议该调整的也许是睡觉时间，而不是你。</p>
+
+<h2>我中途离开了</h2>
+<p>做过的仍然算数。只要今晚的窗口还开着，在主界面点「继续」就能从下一步接着来。</p>
+
+<h2>我的数据在哪里，怎么删除</h2>
+<p>在你 iPhone 上这个 App 里的一个文件中，别处没有。删除 App 就会删掉全部。详见<a href="privacy.html">隐私政策</a>。</p>
+
+<h2>切换语言</h2>
+<p>App 跟随 iPhone 的语言设置，支持简体中文和英文。你自己写的步骤，会保持你输入时的语言。</p>
+
+<h2>其他问题</h2>
+<p>Bug、功能建议，或者你不认同的地方，都欢迎发到
+<a href="mailto:qhy30s@gmail.com">qhy30s@gmail.com</a>。</p>
+
+</section>
+
+<footer>
+  <p><a href="index.html">Bedtime Tuner / 睡前微调</a> · <a href="privacy.html">Privacy</a></p>
+</footer>
+
+</main>
+</body>
+</html>

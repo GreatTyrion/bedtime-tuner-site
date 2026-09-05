@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bedtime Tuner</title>
+<meta name="description" content="Bedtime Tuner manages the hour before your bedtime: five two-minute steps, one at a time, on a screen that is already dim.">
+<meta name="color-scheme" content="dark light">
+<!--
+  Like the other two pages, this one requests nothing from anywhere: no web
+  fonts, no scripts, no analytics, no CDN. The only files it loads are the
+  screenshots in shots/, which sit beside it on this same site.
+
+  When the app is live on the App Store, uncomment the link in the hero and
+  put the real URL in it. Until then there is nothing honest to link to.
+-->
+<style>
+  :root {
+    --ground: #16120F;
+    --raise: #1F1A15;
+    --ink: #F2EAE0;
+    --muted: #A2968A;
+    --amber: #EDA361;
+    --rule: #2C2621;
+    --glow: rgba(237, 163, 97, .17);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --ground: #FFFDFB;
+      --raise: #F7F2EC;
+      --ink: #221D18;
+      --muted: #6E645B;
+      --amber: #A45F1B;
+      --rule: #E8E0D6;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0 1.5rem 6rem;
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI",
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  main { max-width: 37rem; margin: 0 auto; }
+
+  header, .restart {
+    position: relative;
+    padding: 5.5rem 0 1.5rem;
+  }
+  .restart { padding-top: 3.5rem; }
+
+  /* One light source, and only where a lamp would mean something: the dark
+     page. In daylight it would be decoration, so there it is absent. */
+  @media (prefers-color-scheme: dark) {
+    header::before {
+      content: "";
+      position: absolute;
+      left: -9rem; top: -7rem;
+      width: 26rem; height: 24rem;
+      background: radial-gradient(circle at 46% 50%, var(--glow), transparent 64%);
+      pointer-events: none;
+      z-index: -1;
+    }
+  }
+
+  .lamp { display: block; width: 3rem; height: 3rem; margin-bottom: 1.6rem; }
+
+  .lede {
+    font-family: ui-serif, "New York", Georgia, "Songti SC", "Songti TC", serif;
+    font-size: 2.35rem;
+    line-height: 1.24;
+    font-weight: 400;
+    margin: 0 0 1.1rem;
+    letter-spacing: -0.015em;
+    max-width: 17ch;
+  }
+
+  .whose { color: var(--muted); margin: 0 0 .35rem; font-size: .95rem; }
+
+  .stand {
+    font-size: 1.15rem;
+    line-height: 1.55;
+    color: var(--muted);
+    margin: 0;
+    max-width: 34ch;
+  }
+
+  .jump { margin: 2rem 0 0; font-size: .95rem; }
+  .jump a { color: var(--muted); }
+
+  h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 3rem 0 .75rem;
+    letter-spacing: -0.003em;
+  }
+
+  p { margin: 0 0 1rem; }
+  a { color: var(--amber); text-underline-offset: .18em; }
+  a:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  .claim {
+    font-family: ui-serif, "New York", Georgia, "Songti SC", "Songti TC", serif;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    background: var(--raise);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 12px 12px 0;
+    padding: 1.15rem 1.4rem;
+    margin: 0 0 1rem;
+  }
+
+  /* The screenshots break out past the text column: they are the evidence,
+     and at text width they would be thumbnails of nothing. */
+  .shots {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(52rem, calc(100vw - 3rem));
+    margin: 2.5rem 0 1rem;
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: .5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .shots figure {
+    margin: 0;
+    flex: 0 0 62%;
+    scroll-snap-align: center;
+  }
+  .shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    border: 1px solid var(--rule);
+  }
+  .shots figcaption {
+    color: var(--muted);
+    font-size: .9rem;
+    margin-top: .7rem;
+  }
+  @media (min-width: 40rem) {
+    .shots { overflow-x: visible; }
+    .shots figure { flex: 1 1 0; min-width: 0; }
+  }
+
+  /* A real sequence — one night, in order — so it is numbered. */
+  .night {
+    list-style: none;
+    counter-reset: beat;
+    margin: 0 0 1rem;
+    padding: 0;
+    border-left: 1px solid var(--rule);
+  }
+  .night li {
+    counter-increment: beat;
+    position: relative;
+    padding: 0 0 1.35rem 2.4rem;
+  }
+  .night li:last-child { padding-bottom: 0; }
+  .night li::before {
+    content: counter(beat);
+    position: absolute;
+    left: -0.75rem;
+    top: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--ground);
+    border: 1px solid var(--amber);
+    color: var(--amber);
+    font-size: .8rem;
+    line-height: 1.4rem;
+    text-align: center;
+  }
+
+  .nope { list-style: none; margin: 0 0 1rem; padding: 0; }
+  .nope li {
+    padding-left: 1.4rem;
+    margin-bottom: .5rem;
+    position: relative;
+  }
+  .nope li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: .72em;
+    width: .7rem; height: 1px;
+    background: var(--muted);
+  }
+
+  .spec { color: var(--muted); font-size: .95rem; }
+
+  .divider { margin: 5rem 0 0; border: 0; border-top: 1px solid var(--rule); }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: .95rem;
+  }
+
+  @media (max-width: 30rem) {
+    .lede { font-size: 1.85rem; }
+    header { padding-top: 3.5rem; }
+    .restart { padding-top: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <svg class="lamp" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+    <path d="M17 9 L31 9 L40 25 L8 25 Z" fill="#EDA361"/>
+    <rect x="22.2" y="25" width="3.6" height="11" rx="1.8" fill="#EDA361"/>
+    <rect x="14" y="35.6" width="20" height="3.6" rx="1.8" fill="#EDA361"/>
+  </svg>
+  <p class="whose">Bedtime Tuner</p>
+  <h1 class="lede">Sleeping earlier doesn't fail at nine. It fails at twenty to midnight.</h1>
+  <p class="stand">So this manages the hour before your bedtime, and nothing else:
+  five two-minute steps, one at a time, on a screen that is already dim.</p>
+  <!-- Once the app is live, put the App Store link here:
+  <p class="jump"><a href="https://apps.apple.com/app/idXXXXXXXXX">Download on the App Store</a></p>
+  -->
+  <p class="jump"><a href="#zh">中文</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></p>
+</header>
+
+<section id="en">
+
+<div class="shots">
+  <figure>
+    <img src="shots/01-invitation.png" width="294" height="640"
+         alt="The home screen when the wind-down opens, showing bedtime and one button reading Start tonight's wind-down.">
+    <figcaption>When the wind-down opens</figcaption>
+  </figure>
+  <figure>
+    <img src="shots/02-one-step.png" width="294" height="640"
+         alt="A single step filling the screen: After I open tonight's wind-down, I turn off the big light and turn on one lamp.">
+    <figcaption>One step at a time</figcaption>
+  </figure>
+  <figure>
+    <img src="shots/03-calendar.png" width="294" height="640"
+         alt="A month calendar with amber discs and rings marking the nights the ritual ran.">
+    <figcaption>The nights it ran</figcaption>
+  </figure>
+</div>
+
+<p class="claim">Not a sleep tracker and not white noise. It does not watch the
+night. It manages the hour before it, which is where going to bed on time
+actually falls apart.</p>
+
+<h2>How a night goes</h2>
+<ol class="night">
+  <li>You set a bedtime once. The wind-down opens an hour before it, or half an hour, whichever you choose.</li>
+  <li>At that moment one notification arrives. Not another feed to check — the next thing to open is this.</li>
+  <li>Five steps, one per screen, each about two minutes. Each is written as a habit stack: after I do this, I do that. Starting is cheaper than deciding.</li>
+  <li>If you want to leave, one quiet question stands in the way, and then it lets you go. Nothing chases you afterwards.</li>
+  <li>The next morning it says one line about who you are becoming. Not a score.</li>
+</ol>
+<p>The steps that come with it are a starting point, not a prescription. Rewrite
+them, reorder them, throw them out. The last one ends with the phone going on
+its charger, which is the point of the whole hour.</p>
+
+<h2>One step counts</h2>
+<p>A night is recorded as soon as you finish a single step. Doing all five is
+marked a shade warmer on the calendar, and that is the only difference. Less
+than you hoped for still counts, because a ritual you actually start beats one
+you keep meaning to.</p>
+
+<h2>What it deliberately doesn't do</h2>
+<ul class="nope">
+  <li>No streak to break. Miss a night and the next one is exactly as it was.</li>
+  <li>No account, no sign-in, no sync.</li>
+  <li>No tracking, no analytics, no ads. It makes no network requests at all.</li>
+  <li>No sleep tracking, no wearables, no Health data.</li>
+  <li>No sounds to buy and nothing to unlock.</li>
+</ul>
+
+<h2>Getting help, and what is kept</h2>
+<p>Everything you write stays in a file on your iPhone. The
+<a href="privacy.html">privacy policy</a> spells that out, and
+<a href="support.html">support</a> answers the common questions — the first
+being why the notification did not arrive, which is almost always Sleep Focus.</p>
+
+<p class="spec">iPhone, iOS 17 or later. English and 简体中文.</p>
+
+</section>
+
+<hr class="divider">
+
+<div class="restart">
+  <p class="whose">睡前微调</p>
+  <h1 class="lede" lang="zh-Hans">早睡不是败在九点，是败在十一点四十。</h1>
+  <p class="stand" lang="zh-Hans">所以它只管睡前的那一小时：五个两分钟的小步骤，一次一个，屏幕本来就是暗的。</p>
+  <p class="jump"><a href="#en">English</a> · <a href="privacy.html">隐私政策</a> · <a href="support.html">支持</a></p>
+</div>
+
+<section id="zh" lang="zh-Hans">
+
+<div class="shots">
+  <figure>
+    <img src="shots/01-invitation-zh.png" width="294" height="640"
+         alt="睡前微调开始时的主界面，显示睡觉时间和一个「开始今晚的睡前微调」按钮。">
+    <figcaption>睡前微调开始时</figcaption>
+  </figure>
+  <figure>
+    <img src="shots/02-one-step-zh.png" width="294" height="640"
+         alt="整屏只有一步：打开今晚的睡前微调之后，我关掉大灯，只留一盏台灯。">
+    <figcaption>一次只做一步</figcaption>
+  </figure>
+  <figure>
+    <img src="shots/03-calendar-zh.png" width="294" height="640"
+         alt="月历上用琥珀色的圆点和圆环标记仪式跑过的夜晚。">
+    <figcaption>跑过的那些夜晚</figcaption>
+  </figure>
+</div>
+
+<p class="claim">它不是睡眠监测，也不是白噪音。它不看着你的整夜，只管睡前那一小时——按时睡觉真正垮掉的地方。</p>
+
+<h2>一晚是怎么过的</h2>
+<ol class="night">
+  <li>睡觉时间只设一次。睡前微调提前一小时开始，或者半小时，由你决定。</li>
+  <li>到点了，一条通知。不是又一个要刷的信息流——接下来该打开的是这里。</li>
+  <li>五个步骤，一屏一个，每个大约两分钟。每一步都写成习惯叠加：做完这件之后，我做那件。开始，比决定更省力。</li>
+  <li>想离开的话，只有一个安静的问题挡一下，然后就放你走。之后不会再来催你。</li>
+  <li>第二天早上，它说一句关于「我正在成为谁」的话。不打分。</li>
+</ol>
+<p>自带的步骤只是起点，不是处方。改写它、调顺序、全都删掉都行。最后一步是把手机放到充电器上——这才是整整一小时的目的。</p>
+
+<h2>做完一步就算数</h2>
+<p>只要完成一步，这一晚就被记下来。五步都做完，只是在日历上以更暖的一格标记，区别仅此而已。做得比期望的少，也依然算数：一个你真的开始了的仪式，胜过一个你一直打算开始的。</p>
+
+<h2>它刻意不做的事</h2>
+<ul class="nope">
+  <li>没有连续记录可以断。错过一晚，下一晚和原来一模一样。</li>
+  <li>没有账号、没有登录、没有同步。</li>
+  <li>没有追踪、没有统计、没有广告。它完全不发起任何网络请求。</li>
+  <li>不监测睡眠，不连手表，不读取「健康」数据。</li>
+  <li>没有要买的音效，也没有要解锁的东西。</li>
+</ul>
+
+<h2>获取帮助，以及数据在哪里</h2>
+<p>你写下的一切都留在 iPhone 上的一个文件里。<a href="privacy.html">隐私政策</a>把这件事写清楚了；<a href="support.html">支持页面</a>回答常见问题——排在第一的是「为什么没收到通知」，答案几乎总是睡眠专注模式。</p>
+
+<p class="spec" lang="zh-Hans">iPhone，iOS 17 或更高版本。支持简体中文和英文。</p>
+
+</section>
+
+<footer>
+  <p>Bedtime Tuner / 睡前微调 · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></p>
+</footer>
+
+</main>
+</body>
+</html>
