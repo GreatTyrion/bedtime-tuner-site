@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy — Bedtime Tuner</title>
-<meta name="description" content="Bedtime Tuner makes no network requests. Everything you write stays in a file on your iPhone.">
+<title>Privacy — Bedtime Tuner · 熄灯</title>
+<meta name="description" content="Bedtime Tuner makes no network requests. Everything you write stays on your iPhone.">
 <meta name="color-scheme" content="dark light">
 <!--
   This page requests nothing from anywhere: no web fonts, no scripts, no
@@ -136,6 +136,8 @@
     header { padding-top: 3.5rem; }
     .restart { padding-top: 2.5rem; }
   }
+  /* Keep the name whole: a line break inside 「熄灯」 splits the word. */
+  .nb { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -149,7 +151,7 @@
   </svg>
   <p class="whose">Bedtime Tuner</p>
   <h1 class="lede">Nothing you write here leaves your phone.</h1>
-  <p class="updated">Last updated 4 September 2026</p>
+  <p class="updated">Last updated 21 December 2026</p>
   <p class="jump"><a href="#zh">中文</a> · <a href="index.html">Home</a> · <a href="support.html">Support</a></p>
 </header>
 
@@ -161,23 +163,34 @@ makes no network requests at all, because it contains no code that could.</p>
 <h2>What the app keeps</h2>
 <p>Only what it needs to run tonight's wind-down:</p>
 <ul>
-  <li>the bedtime you chose, and how long before it the wind-down opens;</li>
+  <li>the bedtime and wake time you chose, and how long before bedtime the wind-down starts;</li>
   <li>the steps you wrote, in the words you wrote them;</li>
-  <li>for each night, when you started, which steps you marked done or skipped, and whether the ritual finished.</li>
+  <li>the apps you chose to pause, as the opaque tokens iOS gives it (see Screen Time, below);</li>
+  <li>for each night: when you started, which steps you marked done or skipped, when the phone went on its charger, and when you took five minutes.</li>
 </ul>
 <p>It never asks for your name, your email address, your contacts, your
 location, or anything from Health.</p>
 
 <h2>Where it is kept</h2>
-<p>In a single file inside the app's own storage on your iPhone. No other app
-can read it, and neither can I. There is nowhere else for it to be, because
+<p>In the app's own storage on your iPhone, shared only with the three small
+parts of the app that iOS runs to put the pause up and take it down. No other
+app can read it, and neither can I. There is nowhere else for it to be, because
 there is no server behind this app.</p>
 
+<h2>Screen Time</h2>
+<p>To pause apps, the app asks for Screen Time permission for you alone, the
+kind iOS grants for your own phone. You pick the apps in Apple's own picker,
+and iOS hands the app opaque tokens rather than names: it can ask iOS to pause
+"these", but it never learns which apps they are. It does not read how long
+you use anything, and no Screen Time data leaves the phone. You can withdraw the
+permission at any time in iOS Settings, and the pausing stops.</p>
+
 <h2>Notifications</h2>
-<p>The app schedules one notification a day, at the time your wind-down opens.
-iOS delivers it on the device itself and Apple's push servers are not involved,
-so the notification never travels anywhere either. If you decline the
-permission, the rest of the app works exactly as before.</p>
+<p>The app schedules one notification a day, at the time your wind-down starts,
+and one more only when you tap "I still need it" on a paused app, to take you
+to the pause. iOS delivers both on the device itself and Apple's push servers
+are not involved, so they never travel anywhere either. If you decline the
+permission, the rest of the app still works.</p>
 
 <h2>What is not here</h2>
 <p>No tracking, no advertising identifiers, no crash reporting, no third-party
@@ -191,11 +204,11 @@ app is invisible to that.</p>
 
 <h2>Backups</h2>
 <p>If you have iCloud Backup switched on, your device backup may include this
-app's file, along with everything else on the phone. That backup is Apple's and
+app's data, along with everything else on the phone. That backup is Apple's and
 is covered by Apple's own privacy policy. I have no access to it.</p>
 
 <h2>Deleting everything</h2>
-<p>Delete the app. The file goes with it, immediately and completely. There is
+<p>Delete the app. Its data goes with it, immediately and completely. There is
 no copy anywhere else to ask me to remove.</p>
 
 <h2>Children</h2>
@@ -216,30 +229,34 @@ plainly here.</p>
 <hr class="divider">
 
 <div class="restart">
-  <p class="whose">睡前微调</p>
+  <p class="whose">熄灯</p>
   <h1 class="lede" lang="zh-Hans">你写下的一切，都不会离开手机。</h1>
-  <p class="updated" lang="zh-Hans">最后更新：2026 年 9 月 4 日</p>
+  <p class="updated" lang="zh-Hans">最后更新：2026 年 12 月 21 日</p>
   <p class="jump"><a href="#en">English</a> · <a href="index.html">首页</a> · <a href="support.html">支持</a></p>
 </div>
 
 <section id="zh" lang="zh-Hans">
 
-<p class="claim">睡前微调没有账号、没有服务器、没有统计分析。它完全不发起任何网络请求，因为它根本没有能发起网络请求的代码。</p>
+<p class="claim"><span class="nb">「熄灯」</span>没有账号、没有服务器、没有统计分析。它完全不发起任何网络请求，因为它根本没有能发起网络请求的代码。</p>
 
 <h2>App 保存了什么</h2>
-<p>只有今晚的睡前微调需要的内容：</p>
+<p>只有今晚的睡前时段需要的内容：</p>
 <ul>
-  <li>你设定的睡觉时间，以及睡前微调提前多久开始；</li>
+  <li>你设定的睡觉时间、起床时间，以及睡前时段提前多久开始；</li>
   <li>你写下的步骤，以及你写下它们时用的原话；</li>
-  <li>每一晚：你什么时候开始、哪些步骤标记为完成或跳过、仪式有没有跑完。</li>
+  <li>你选择暂停的应用，以 iOS 给出的、看不懂的凭证形式保存（见下文「屏幕使用时间」）；</li>
+  <li>每一晚：你什么时候开始、哪些步骤标记为完成或跳过、手机什么时候插上充电、什么时候用了五分钟。</li>
 </ul>
 <p>它不会索取你的姓名、邮箱、通讯录、位置，也不会读取“健康”里的任何数据。</p>
 
 <h2>保存在哪里</h2>
-<p>保存在你 iPhone 上、属于这个 App 自己的存储空间里的一个文件中。别的 App 读不到它，我也读不到。它不可能在别的地方，因为这个 App 背后没有服务器。</p>
+<p>保存在你 iPhone 上、属于这个 App 自己的存储空间里，只与 iOS 为它运行的三个小组件共享——它们负责在睡前时段显示和撤下暂停页。别的 App 读不到它，我也读不到。它不可能在别的地方，因为这个 App 背后没有服务器。</p>
+
+<h2>屏幕使用时间</h2>
+<p>为了暂停应用，App 会申请只针对你本人的屏幕使用时间权限，也就是 iOS 允许你给自己手机开的那一种。应用是在 Apple 自己的选择器里挑的，iOS 交给 App 的是一串看不懂的凭证，不是应用名：它可以请 iOS 暂停「这些」，但永远不知道它们是哪些应用。它不读取你用任何东西用了多久，屏幕使用时间的数据也不会离开手机。你随时可以在 iOS 的「设置」里收回这项权限，暂停随之停止。</p>
 
 <h2>通知</h2>
-<p>App 每天安排一条通知，时间就是睡前微调开始的时刻。这条通知由 iOS 在设备本地发出，不经过 Apple 的推送服务器，所以它同样哪儿也没去。如果你不允许通知，App 的其他部分照常工作。</p>
+<p>App 每天安排一条通知，时间就是睡前时段开始的时刻；另外只有当你在被暂停的应用上点「我还需要它」时，才会再发一条，带你去暂停页。两者都由 iOS 在设备本地发出，不经过 Apple 的推送服务器，所以它们同样哪儿也没去。如果你不允许通知，App 的其他部分仍然可用。</p>
 
 <h2>这里没有什么</h2>
 <p>没有追踪、没有广告标识符、没有崩溃上报、没有任何第三方 SDK。
@@ -249,10 +266,10 @@ App 里没有任何东西给你画像；就算我想卖数据，也没有数据�
 <p>Apple 会向我提供匿名的、汇总的下载数据。那些数据来自 App Store，不是来自 App，也不指向任何具体的人。你在 App 里输入的内容，对这些数据完全不可见。</p>
 
 <h2>备份</h2>
-<p>如果你开启了 iCloud 备份，设备备份可能会连同手机上的其他内容一起包含这个 App 的文件。该备份属于 Apple，适用 Apple 自己的隐私政策，我无法访问。</p>
+<p>如果你开启了 iCloud 备份，设备备份可能会连同手机上的其他内容一起包含这个 App 的数据。该备份属于 Apple，适用 Apple 自己的隐私政策，我无法访问。</p>
 
 <h2>删除全部数据</h2>
-<p>删除 App 即可。文件会随之立即、彻底地消失。别处没有副本需要你来找我删除。</p>
+<p>删除 App 即可。数据会随之立即、彻底地消失。别处没有副本需要你来找我删除。</p>
 
 <h2>儿童</h2>
 <p>本 App 并非面向儿童，并且无论使用者年龄如何，它都不收集任何信息。</p>
@@ -267,7 +284,7 @@ App 里没有任何东西给你画像；就算我想卖数据，也没有数据�
 </section>
 
 <footer>
-  <p><a href="index.html">Bedtime Tuner / 睡前微调</a> · <a href="support.html">Support</a></p>
+  <p><a href="index.html">Bedtime Tuner / 熄灯</a> · <a href="support.html">Support</a></p>
 </footer>
 
 </main>

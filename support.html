@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Support — Bedtime Tuner</title>
-<meta name="description" content="Help with Bedtime Tuner: notifications, editing your steps, what counts as a night, and how to reach me.">
+<title>Support — Bedtime Tuner · 熄灯</title>
+<meta name="description" content="Help with Bedtime Tuner (熄灯): paused apps, the five minutes, the charger step, notifications, your steps, and how to reach me.">
 <meta name="color-scheme" content="dark light">
 <!-- Self-contained on purpose: no fonts, scripts, images or trackers. -->
 <style>
@@ -127,6 +127,8 @@
     header { padding-top: 3.5rem; }
     .restart { padding-top: 2.5rem; }
   }
+  /* Keep the name whole: a line break inside 「熄灯」 splits the word. */
+  .nb { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -149,30 +151,59 @@
 person reads it, usually within a couple of days. Telling me which iPhone and
 which iOS version you are on saves a round trip.</p>
 
+<h2>The apps weren't paused</h2>
+<p>Two things have to be in place. The app needs Screen Time permission, which
+it asks for when you first choose apps, and at least one app has to be chosen.
+Open Bedtime Tuner, then Settings, then Apps to pause. If the permission is
+missing, the home screen shows one quiet line, "Pause distracting apps
+tonight", that takes you there. The pause starts with the wind-down, not at
+bedtime.</p>
+
+<h2>I really need one of the paused apps</h2>
+<p>Tap "I still need it" on the pause, then the notification that follows, or
+just open Bedtime Tuner and tap "I need an app for five minutes". You wait ten
+seconds, answer one question, and the apps are back for five minutes. Then they
+pause again. There is no limit on how often, and each one is noted on the
+night without comment. Calls, alarms and apps you did not choose are
+never paused.</p>
+
+<h2>I plugged the phone in and the last step didn't finish</h2>
+<p>iOS only tells an app the phone is charging while that app is on the screen.
+Leave the last step showing when you plug in (the screen stays awake on that
+step so it can notice), or tap Done. Either way the time is recorded as
+tonight's lights-out.</p>
+
+<h2>The apps are still paused in the morning</h2>
+<p>The pause lasts until the wake time you set, so a long lie-in meets it.
+Change the wake time in Settings. It has to fall after bedtime.</p>
+
 <h2>The wind-down notification didn't arrive</h2>
 <p>Almost always Sleep Focus. If your own Sleep Focus has already switched on by
-the time the wind-down opens, iOS holds the notification back until the Focus
-ends, which is exactly the wrong time.</p>
+the time the wind-down starts, iOS holds the notification back until the Focus
+ends, which is exactly the wrong time. The pause still happens; only the
+notification is late.</p>
 <p>To fix it, open Settings on the iPhone, then Focus, then Sleep, and add
 Bedtime Tuner to the apps allowed to notify you. Also worth checking: Settings,
 Notifications, Bedtime Tuner, where notifications need to be allowed at all.</p>
 
 <h2>Nothing happens at the time I set</h2>
-<p>The notification fires when the <em>wind-down</em> opens, not at bedtime. With
+<p>Everything starts when the <em>wind-down</em> starts, not at bedtime. With
 the default hour-long wind-down and an 11:00 PM bedtime, that is 10:00 PM. Both
 are in Settings.</p>
 
 <h2>I want different steps</h2>
 <p>Open Settings and tap any step to rewrite it. You can add steps, swipe to
-delete, and hold to reorder. Changes apply from the next night, so editing the
-list halfway through tonight will not move the ground under you.</p>
+delete, and hold to reorder. The last step, the phone on its charger, always
+stays last and cannot be removed: it is the point of the hour. Changes apply
+from the next night, so editing the list halfway through tonight will not move
+the ground under you.</p>
 <p>Keep each one to about two minutes. A step you can start without deciding is
 worth more than a step that is thorough.</p>
 
 <h2>What counts as a night</h2>
-<p>One completed step. That is the whole bar. Finishing every step is recorded a
-shade warmer on the calendar, but a single step is a night that ran, and the app
-will never tell you otherwise.</p>
+<p>One completed step. That is the whole bar. A night when the phone went on its
+charger by bedtime gets a warmer mark on the calendar, but a single step is a
+night that ran, and the app will never tell you otherwise.</p>
 
 <h2>I missed a night</h2>
 <p>Nothing broke. There is no streak to rebuild and no number went down. The
@@ -183,9 +214,14 @@ once, and suggests the bedtime may be the thing to change rather than you.</p>
 <p>Whatever you did still counts. While the window is still open you can tap
 Continue on the home screen and pick up at the next step.</p>
 
+<h2>Turning it off</h2>
+<p>To stop the pausing but keep the steps, choose no apps under Apps to pause, or
+withdraw Bedtime Tuner's Screen Time permission in iOS Settings. To stop
+everything, delete the app.</p>
+
 <h2>Where my data lives, and how to delete it</h2>
-<p>In a file inside the app on your iPhone, and nowhere else. Deleting the app
-deletes all of it. See the <a href="privacy.html">privacy policy</a>.</p>
+<p>On your iPhone, and nowhere else. Deleting the app deletes all of it. See the
+<a href="privacy.html">privacy policy</a>.</p>
 
 <h2>Changing the language</h2>
 <p>The app follows the iPhone's language and offers English and Simplified
@@ -200,51 +236,63 @@ Chinese. Steps you wrote yourself stay in whatever language you typed.</p>
 <hr class="divider">
 
 <div class="restart">
-  <p class="whose">睡前微调</p>
+  <p class="whose">熄灯</p>
   <h1 class="lede" lang="zh-Hans">写信给我，我会回复。</h1>
   <p class="jump"><a href="#en">English</a> · <a href="index.html">首页</a> · <a href="privacy.html">隐私政策</a></p>
 </div>
 
 <section id="zh" lang="zh-Hans">
 
-<p class="claim"><a href="mailto:qhy30s@gmail.com">qhy30s@gmail.com</a>
-——只有我一个人在看，通常两天内回复。告诉我你的 iPhone 型号和 iOS 版本，可以少来回一轮。</p>
+<p class="claim"><a href="mailto:qhy30s@gmail.com">qhy30s@gmail.com</a>——只有我一个人在看，通常两天内回复。告诉我你的 iPhone 型号和 iOS 版本，可以少来回一轮。</p>
+
+<h2>应用没有被暂停</h2>
+<p>需要两样东西都到位：App 要有屏幕使用时间权限（第一次选应用时会申请），并且至少选了一个应用。打开<span class="nb">「熄灯」</span>→「设置」→「要暂停的应用」。如果权限没开，主界面会有一行不起眼的「今晚暂停分心的应用」，点它就能去设置。暂停从睡前时段开始，不是从睡觉时间开始。</p>
+
+<h2>我真的需要用一个被暂停的应用</h2>
+<p>在暂停页上点「我还需要它」，再点随后出现的通知；或者直接打开<span class="nb">「熄灯」</span>，点「我需要用五分钟应用」。先等十秒，回答一个问题，应用就会恢复五分钟，然后再次暂停。次数没有限制，每一次都会记在当晚，不加评论。电话、闹钟和你没选的应用，从来不会被暂停。</p>
+
+<h2>插上电了，最后一步却没完成</h2>
+<p>iOS 只在 App 显示在屏幕上时，才告诉它手机正在充电。插电时让最后一步停留在屏幕上（这一步屏幕会保持常亮，就是为了能察觉到），或者直接点「完成」。两种方式都会把这个时间记为今晚的熄灯时间。</p>
+
+<h2>早上应用还被暂停着</h2>
+<p>暂停会持续到你设定的起床时间，所以睡懒觉时会碰上它。在「设置」里改起床时间即可，它必须在睡觉时间之后。</p>
 
 <h2>睡前提醒没有收到</h2>
-<p>几乎都是睡眠专注模式的原因。如果睡前微调开始时，你的睡眠专注模式已经打开，
-iOS 会把这条通知压到专注模式结束之后才送达——而那正是最不需要它的时候。</p>
-<p>解决办法：打开 iPhone 的「设置 → 专注模式 → 睡眠」，把「睡前微调」加入允许通知的 App。另外也值得检查「设置 → 通知 → 睡前微调」，确认通知本身是允许的。</p>
+<p>几乎都是睡眠专注模式的原因。如果睡前时段开始时，你的睡眠专注模式已经打开，iOS 会把这条通知压到专注模式结束之后才送达——而那正是最不需要它的时候。应用照样会被暂停，只是通知晚了。</p>
+<p>解决办法：打开 iPhone 的「设置 → 专注模式 → 睡眠」，把<span class="nb">「熄灯」</span>加入允许通知的 App。另外也值得检查「设置 → 通知 → 熄灯」，确认通知本身是允许的。</p>
 
 <h2>到了我设的时间却没有动静</h2>
-<p>通知是在<em>睡前微调开始</em>时发出的，不是在睡觉时间。按默认设置——提前一小时、睡觉时间 23:00——那就是 22:00。两个时间都可以在「设置」里改。</p>
+<p>一切都从<em>睡前时段开始</em>时启动，不是在睡觉时间。按默认设置——提前一小时、睡觉时间 23:00——那就是 22:00。两个时间都可以在「设置」里改。</p>
 
 <h2>我想换掉这些步骤</h2>
-<p>打开「设置」，点任意一步就能重写。可以添加步骤、左滑删除、长按排序。改动从下一晚开始生效，所以今晚做到一半时改列表，不会让脚下的地板变形。</p>
+<p>打开「设置」，点任意一步就能重写。可以添加步骤、左滑删除、长按排序。最后一步「把手机放去充电」永远在最后，不能删除：它就是这一小时的目的。改动从下一晚开始生效，所以今晚做到一半时改列表，不会让脚下的地板变形。</p>
 <p>每一步控制在两分钟左右。一个不用下决心就能开始的步骤，比一个面面俱到的步骤更有价值。</p>
 
 <h2>怎样才算「这一晚算数」</h2>
-<p>完成一步就算。门槛就这么低。每一步都做完会在日历上以更暖的一格记录下来，但只做一步，这一晚也是跑起来了，App 不会告诉你别的。</p>
+<p>完成一步就算。门槛就这么低。在睡觉时间前把手机放去充电的那一晚，日历上会有一个更暖的记号；但只做一步，这一晚也是跑起来了，App 不会告诉你别的。</p>
 
 <h2>我错过了一晚</h2>
-<p>没有任何东西坏掉。没有连续记录需要重建，也没有哪个数字掉下去。下一次睡前微调和原来一模一样。如果连着错过两晚，App 会提一次，并且建议该调整的也许是睡觉时间，而不是你。</p>
+<p>没有任何东西坏掉。没有连续记录需要重建，也没有哪个数字掉下去。下一次睡前时段和原来一模一样。如果连着错过两晚，App 会提一次，并且建议该调整的也许是睡觉时间，而不是你。</p>
 
 <h2>我中途离开了</h2>
 <p>做过的仍然算数。只要今晚的窗口还开着，在主界面点「继续」就能从下一步接着来。</p>
 
+<h2>怎样关掉它</h2>
+<p>想停止暂停、但保留步骤：在「要暂停的应用」里一个都不选，或者在 iOS 的「设置」里收回<span class="nb">「熄灯」</span>的屏幕使用时间权限。想全部停止：删除 App。</p>
+
 <h2>我的数据在哪里，怎么删除</h2>
-<p>在你 iPhone 上这个 App 里的一个文件中，别处没有。删除 App 就会删掉全部。详见<a href="privacy.html">隐私政策</a>。</p>
+<p>在你的 iPhone 上，别处没有。删除 App 就会删掉全部。详见<a href="privacy.html">隐私政策</a>。</p>
 
 <h2>切换语言</h2>
 <p>App 跟随 iPhone 的语言设置，支持简体中文和英文。你自己写的步骤，会保持你输入时的语言。</p>
 
 <h2>其他问题</h2>
-<p>Bug、功能建议，或者你不认同的地方，都欢迎发到
-<a href="mailto:qhy30s@gmail.com">qhy30s@gmail.com</a>。</p>
+<p>Bug、功能建议，或者你不认同的地方，都欢迎发到 <a href="mailto:qhy30s@gmail.com">qhy30s@gmail.com</a>。</p>
 
 </section>
 
 <footer>
-  <p><a href="index.html">Bedtime Tuner / 睡前微调</a> · <a href="privacy.html">Privacy</a></p>
+  <p><a href="index.html">Bedtime Tuner / 熄灯</a> · <a href="privacy.html">Privacy</a></p>
 </footer>
 
 </main>
